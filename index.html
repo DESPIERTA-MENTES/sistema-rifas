@@ -20,6 +20,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Confetti CDN -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- QRCode.js CDN (Generación local instantánea de QR) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
@@ -50,6 +52,10 @@
     }
     .safe-bottom {
       padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    #qrCanvasContainer img, #qrCanvasContainer canvas {
+      margin: 0 auto;
+      border-radius: 0.75rem;
     }
   </style>
 </head>
@@ -113,7 +119,7 @@
             <i class="fa-solid fa-circle-plus text-lg"></i>
             <h2>Crear Nueva Rifa</h2>
           </div>
-          <p class="text-xs text-slate-500 mb-4 leading-relaxed">Configura la rifa por única vez y comparte el código con tu equipo de vendedores.</p>
+          <p class="text-xs text-slate-500 mb-4 leading-relaxed">Configura la rifa por única vez y comparte el QR con tu equipo de vendedores.</p>
           
           <form id="createForm" class="space-y-3">
             <div>
@@ -211,6 +217,12 @@
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btnOpenQR" title="Mostrar Código QR de esta Rifa" 
+                    class="px-2.5 sm:px-3 py-2 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition flex items-center gap-1.5 touch-manipulation">
+              <i class="fa-solid fa-qrcode"></i>
+              <span>QR</span>
+            </button>
+
             <button id="btnOpenBalance" title="Balance y Cuadratura por Vendedor" 
                     class="px-2.5 sm:px-3 py-2 bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition flex items-center gap-1.5 touch-manipulation">
               <i class="fa-solid fa-users-viewfinder"></i>
@@ -263,7 +275,46 @@
     </main>
   </div>
 
-  <!-- ================= MODAL: IDENTIFICAR VENDEDOR (SI ENTRA POR LINK DIRECTO) ================= -->
+  <!-- ================= MODAL: CÓDIGO QR PARA COMPARTIR RIFA ================= -->
+  <div id="modalQR" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-5 sm:p-6 text-center relative my-auto border border-slate-100">
+      <button id="closeModalQR" class="absolute right-4 top-4 p-1.5 text-slate-400 hover:text-slate-600 active:scale-95">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+
+      <div class="inline-flex p-3 rounded-2xl bg-indigo-100 text-indigo-600 mb-2">
+        <i class="fa-solid fa-qrcode text-2xl"></i>
+      </div>
+      <h3 class="text-lg sm:text-xl font-black text-slate-900">Acceso Rápido con QR</h3>
+      <p class="text-xs text-slate-500 mt-1 mb-4 leading-relaxed">
+        Pide a tus vendedores que escaneen este código con la cámara de su teléfono para entrar directo a esta rifa.
+      </p>
+
+      <!-- Contenedor del QR -->
+      <div class="bg-slate-50 p-4 rounded-2xl border-2 border-dashed border-indigo-200 inline-block mb-3 shadow-inner">
+        <div id="qrCanvasContainer" class="bg-white p-3 rounded-xl shadow-sm"></div>
+        <div class="mt-2.5">
+          <span class="px-2.5 py-0.5 bg-indigo-100 text-indigo-700 rounded-md text-xs font-black tracking-wider uppercase" id="qrRifaCodeLabel">RIFA</span>
+          <div class="text-xs font-bold text-slate-700 mt-1 truncate max-w-[220px]" id="qrRifaTitleLabel">---</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 mt-2">
+        <button id="btnDownloadQR" 
+                class="py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5 shadow-sm touch-manipulation">
+          <i class="fa-solid fa-download"></i>
+          <span>Guardar Imagen</span>
+        </button>
+        <button id="btnCopyQRLink" 
+                class="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5 border border-slate-200 touch-manipulation">
+          <i class="fa-solid fa-link"></i>
+          <span id="lblCopyLinkText">Copiar Enlace</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: IDENTIFICAR VENDEDOR (SI ENTRA POR QR / LINK) ================= -->
   <div id="modalIdentificarVendedor" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-5 sm:p-6 border border-slate-100">
       <div class="text-center mb-4">
@@ -484,7 +535,6 @@
     let unsubscribeFirestore = null;
     let activeSelectedNumber = null;
 
-    // Formateador de moneda (ej: $1.000)
     function formatMoney(amount) {
       return '$' + Number(amount || 0).toLocaleString('es-CL');
     }
@@ -521,6 +571,7 @@
     const modalAdmin = document.getElementById('modalAdmin');
     const modalSorteo = document.getElementById('modalSorteo');
     const modalBalance = document.getElementById('modalBalance');
+    const modalQR = document.getElementById('modalQR');
     const modalIdentificarVendedor = document.getElementById('modalIdentificarVendedor');
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -734,7 +785,6 @@
       document.getElementById('lblTitulo').textContent = rifaData.titulo;
       document.getElementById('lblFecha').textContent = rifaData.fecha;
 
-      // Mostrar badge de valor unitario si la rifa tiene precio configurado
       const badgeValor = document.getElementById('badgeValorNumero');
       const valorUnitario = Number(rifaData.valorNumero || 0);
       if (valorUnitario > 0) {
@@ -855,6 +905,73 @@
 
     searchInput.addEventListener('input', renderizarGrilla);
 
+    // ================= LÓGICA DE CÓDIGO QR POR EVENTO =================
+    function getDirectRifaUrl() {
+      const baseUrl = window.location.origin + window.location.pathname;
+      return `${baseUrl}?rifa=${encodeURIComponent(rifaData.id)}`;
+    }
+
+    document.getElementById('btnOpenQR').addEventListener('click', () => {
+      if (!rifaData) return;
+      const qrContainer = document.getElementById('qrCanvasContainer');
+      qrContainer.innerHTML = '';
+
+      document.getElementById('qrRifaCodeLabel').textContent = rifaData.id;
+      document.getElementById('qrRifaTitleLabel').textContent = rifaData.titulo;
+      document.getElementById('lblCopyLinkText').textContent = 'Copiar Enlace';
+
+      const directUrl = getDirectRifaUrl();
+
+      new QRCode(qrContainer, {
+        text: directUrl,
+        width: 210,
+        height: 210,
+        colorDark: "#1e1b4b",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      modalQR.classList.remove('hidden');
+    });
+
+    document.getElementById('closeModalQR').addEventListener('click', () => modalQR.classList.add('hidden'));
+
+    document.getElementById('btnDownloadQR').addEventListener('click', () => {
+      const qrContainer = document.getElementById('qrCanvasContainer');
+      const canvas = qrContainer.querySelector('canvas');
+      const img = qrContainer.querySelector('img');
+
+      let dataUrl = '';
+      if (canvas) {
+        dataUrl = canvas.toDataURL('image/png');
+      } else if (img && img.src) {
+        dataUrl = img.src;
+      }
+
+      if (!dataUrl) return alert('No se pudo generar la imagen del QR.');
+
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = `QR_${rifaData.id}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+
+    document.getElementById('btnCopyQRLink').addEventListener('click', async () => {
+      const directUrl = getDirectRifaUrl();
+      try {
+        await navigator.clipboard.writeText(directUrl);
+        document.getElementById('lblCopyLinkText').textContent = '¡Copiado!';
+        setTimeout(() => {
+          document.getElementById('lblCopyLinkText').textContent = 'Copiar Enlace';
+        }, 2000);
+      } catch (err) {
+        prompt('Copia este enlace para compartir la rifa:', directUrl);
+      }
+    });
+
+    // ================= MODAL VENTA =================
     function abrirModalVenta(num) {
       const miNombre = getSavedSellerName();
       if (!miNombre) {
@@ -1071,7 +1188,6 @@
 
     document.getElementById('closeModalBalance').addEventListener('click', () => modalBalance.classList.add('hidden'));
 
-    // Exportar Excel exclusivo de cuadratura por vendedor
     document.getElementById('btnExportBalance').addEventListener('click', () => {
       const lista = calcularResumenVendedores();
       if (lista.length === 0) return alert('No hay ventas para exportar.');
@@ -1099,7 +1215,6 @@
       document.body.removeChild(link);
     });
 
-    // Exportar Excel completo (incluye columna Vendedor y Valor si aplica)
     document.getElementById('btnExport').addEventListener('click', () => {
       const vendidosMap = rifaData.numeros || {};
       const total = rifaData.totalNumeros;
