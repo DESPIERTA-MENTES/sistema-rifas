@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es" class="h-full">
 <head>
@@ -88,9 +87,18 @@
             </div>
             <p class="text-xs text-slate-500 mb-4 leading-relaxed">Ingresa el código que te entregó el organizador para empezar a vender.</p>
             
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Código de la Rifa</label>
-            <input type="text" id="joinRifaId" placeholder="EJ: RIFA001" 
-                   class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none uppercase font-black text-slate-800 text-base sm:text-sm tracking-wider transition bg-white shadow-inner">
+            <div class="space-y-3">
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Código de la Rifa</label>
+                <input type="text" id="joinRifaId" placeholder="EJ: RIFA001" 
+                       class="w-full px-3.5 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none uppercase font-black text-slate-800 text-base sm:text-sm tracking-wider transition bg-white shadow-inner">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Tu Nombre de Vendedor (Se recordará en este equipo)</label>
+                <input type="text" id="joinVendedorNombre" placeholder="Ej: Juan Pérez" 
+                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none font-semibold text-slate-800 text-base sm:text-sm transition bg-white">
+              </div>
+            </div>
           </div>
           <button id="btnJoin" 
                   class="mt-4 sm:mt-6 w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-bold rounded-xl shadow-lg shadow-indigo-600/30 transition duration-150 flex items-center justify-center gap-2 text-sm sm:text-base touch-manipulation">
@@ -118,6 +126,11 @@
               <input type="text" id="newTitulo" required placeholder="A beneficio de Bomberos de Chile" 
                      class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-pink-500 outline-none font-medium text-slate-800 text-base sm:text-sm bg-white">
             </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Tu Nombre (Organizador / Vendedor)</label>
+              <input type="text" id="newVendedorNombre" required placeholder="Ej: María González" 
+                     class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-pink-500 outline-none font-semibold text-slate-800 text-base sm:text-sm bg-white">
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Total Números</label>
@@ -125,15 +138,22 @@
                        class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-pink-500 outline-none text-slate-800 text-base sm:text-sm bg-white font-semibold">
               </div>
               <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Valor Número ($) <span class="text-slate-400 font-normal">(Opcional)</span></label>
+                <input type="number" id="newValorNumero" min="0" step="100" placeholder="Ej: 1000" 
+                       class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-pink-500 outline-none text-slate-800 text-base sm:text-sm bg-white font-semibold">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
                 <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">PIN Admin (4 dígitos)</label>
                 <input type="password" id="newPin" required maxlength="6" placeholder="1234" 
                        class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-pink-500 outline-none tracking-widest text-slate-800 text-base sm:text-sm bg-white text-center font-bold">
               </div>
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Fecha del Sorteo</label>
-              <input type="date" id="newFecha" required 
-                     class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-pink-500 outline-none text-slate-800 text-base sm:text-sm bg-white font-medium">
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Fecha del Sorteo</label>
+                <input type="date" id="newFecha" required 
+                       class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-pink-500 outline-none text-slate-800 text-base sm:text-sm bg-white font-medium">
+              </div>
             </div>
             <button type="submit" 
                     class="w-full mt-2 py-3.5 bg-pink-600 hover:bg-pink-700 active:scale-[0.98] text-white font-bold rounded-xl shadow-lg shadow-pink-600/30 transition duration-150 flex items-center justify-center gap-2 text-sm sm:text-base touch-manipulation">
@@ -160,6 +180,16 @@
             <span class="text-[11px] sm:text-xs font-semibold text-slate-500 flex items-center gap-1">
               <i class="fa-regular fa-calendar text-[10px]"></i> <span id="lblFecha">--/--/----</span>
             </span>
+            <span id="badgeValorNumero" class="hidden px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-lg text-[10px] sm:text-xs font-extrabold">
+              Valor: $0
+            </span>
+            <!-- Identificador del Vendedor Activo en este dispositivo -->
+            <button id="btnCambiarVendedor" title="Cambiar nombre de vendedor en este equipo" 
+                    class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] sm:text-xs font-bold text-white shadow-sm transition active:scale-95 bg-slate-700">
+              <span id="dotVendedorActivo" class="w-2 h-2 rounded-full bg-white"></span>
+              <span id="lblVendedorActivo">Vendedor</span>
+              <i class="fa-solid fa-pen text-[9px] opacity-80"></i>
+            </button>
           </div>
           <h1 id="lblTitulo" class="text-lg sm:text-xl md:text-2xl font-black text-slate-900 truncate">Cargando Rifa...</h1>
         </div>
@@ -181,7 +211,13 @@
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0">
-            <button id="btnExport" title="Descargar Excel" 
+            <button id="btnOpenBalance" title="Balance y Cuadratura por Vendedor" 
+                    class="px-2.5 sm:px-3 py-2 bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition flex items-center gap-1.5 touch-manipulation">
+              <i class="fa-solid fa-users-viewfinder"></i>
+              <span class="hidden sm:inline">Balance</span>
+            </button>
+
+            <button id="btnExport" title="Descargar Excel Completo" 
                     class="px-2.5 sm:px-3 py-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition flex items-center gap-1.5 touch-manipulation">
               <i class="fa-solid fa-file-excel"></i>
               <span class="hidden sm:inline">Excel</span>
@@ -207,17 +243,16 @@
     <main class="max-w-7xl mx-auto w-full p-3 sm:p-6 flex-1 flex flex-col safe-bottom">
       
       <div class="bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-4 shadow-sm mb-4 sm:mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border border-white/60">
-        <div class="relative flex-1 max-w-full sm:max-w-xs">
+        <div class="relative flex-1 max-w-full sm:max-w-sm">
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-xs"></i>
-          <input type="text" id="searchInput" placeholder="Buscar número o comprador..." 
+          <input type="text" id="searchInput" placeholder="Buscar número, comprador o vendedor..." 
                  class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-sm outline-none focus:ring-2 focus:ring-indigo-500 transition">
         </div>
-        <div class="flex items-center justify-between sm:justify-end gap-3 text-xs font-bold shrink-0">
+        
+        <!-- Leyenda dinámica de vendedores + estado disponible -->
+        <div id="vendedoresLegend" class="flex items-center gap-2 flex-wrap text-xs font-bold">
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700">
             <span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-400"></span> Disponible
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-800">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Vendido
           </span>
         </div>
       </div>
@@ -228,20 +263,47 @@
     </main>
   </div>
 
+  <!-- ================= MODAL: IDENTIFICAR VENDEDOR (SI ENTRA POR LINK DIRECTO) ================= -->
+  <div id="modalIdentificarVendedor" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-5 sm:p-6 border border-slate-100">
+      <div class="text-center mb-4">
+        <div class="inline-flex p-3 rounded-2xl bg-indigo-100 text-indigo-600 mb-2">
+          <i class="fa-solid fa-user-tag text-2xl"></i>
+        </div>
+        <h3 class="text-lg font-black text-slate-900">Identifica este Equipo</h3>
+        <p class="text-xs text-slate-500 mt-1">Ingresa tu nombre de vendedor. Este dispositivo lo recordará automáticamente y te asignará un color único.</p>
+      </div>
+      <form id="formIdentificarVendedor" class="space-y-4">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Nombre del Vendedor</label>
+          <input type="text" id="inputModalVendedor" required placeholder="Ej: Carlos Muñoz" 
+                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-base sm:text-sm font-semibold text-slate-800 bg-white">
+        </div>
+        <button type="submit" 
+                class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-bold rounded-xl shadow-lg shadow-indigo-600/30 transition text-sm sm:text-base">
+          Guardar y Continuar
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- ================= MODAL: REGISTRAR VENTA ================= -->
   <div id="modalVenta" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-5 sm:p-6 my-auto max-h-[90dvh] flex flex-col border border-slate-100">
       <div class="flex justify-between items-center mb-4 shrink-0">
         <div class="flex items-center gap-2">
           <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-black text-sm" id="modalVentaBadge">0</span>
-          <h3 class="text-base sm:text-lg font-black text-slate-900">Vender Número</h3>
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-slate-900 leading-tight">Vender Número</h3>
+            <p class="text-[11px] text-slate-500">Vendedor: <strong id="modalVentaVendedor" class="text-indigo-600">--</strong></p>
+          </div>
         </div>
         <button id="closeModalVenta" class="p-1.5 text-slate-400 hover:text-slate-600 active:scale-95"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
 
       <form id="formVenta" class="space-y-4 overflow-y-auto custom-scroll pr-1">
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Nombre Completo</label>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Nombre Completo del Comprador</label>
           <input type="text" id="inputNombre" required placeholder="Ej: Pedro Valdivia" 
                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-base sm:text-sm text-slate-800 bg-white">
         </div>
@@ -271,7 +333,7 @@
       </div>
 
       <div class="overflow-y-auto custom-scroll pr-1 space-y-4">
-        <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 text-sm space-y-2">
+        <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 text-sm space-y-2.5">
           <div>
             <span class="text-[10px] uppercase font-bold text-slate-400 block leading-tight">Comprador</span>
             <div id="lblDetalleNombre" class="font-bold text-slate-800 text-base break-words">--</div>
@@ -279,6 +341,10 @@
           <div>
             <span class="text-[10px] uppercase font-bold text-slate-400 block leading-tight">Contacto</span>
             <div id="lblDetalleTelefono" class="font-bold text-indigo-600 text-base break-all">--</div>
+          </div>
+          <div class="pt-1.5 border-t border-slate-200/80 flex items-center justify-between">
+            <span class="text-[10px] uppercase font-bold text-slate-400">Vendido por</span>
+            <span id="lblDetalleVendedor" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold text-white bg-slate-600">--</span>
           </div>
         </div>
 
@@ -306,6 +372,42 @@
     </div>
   </div>
 
+  <!-- ================= MODAL: BALANCE Y CUADRATURA POR VENDEDOR ================= -->
+  <div id="modalBalance" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full p-5 sm:p-6 my-auto max-h-[90dvh] flex flex-col border border-slate-100">
+      <div class="flex justify-between items-center mb-4 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-black text-base">
+            <i class="fa-solid fa-scale-balanced"></i>
+          </span>
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-slate-900 leading-tight">Balance por Vendedor</h3>
+            <p class="text-[11px] text-slate-500" id="balanceSubtitle">Recuento de números vendidos para rendición de dinero</p>
+          </div>
+        </div>
+        <button id="closeModalBalance" class="p-1.5 text-slate-400 hover:text-slate-600 active:scale-95"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <div id="balanceListContainer" class="overflow-y-auto custom-scroll pr-1 space-y-2.5 flex-1 mb-4">
+        <!-- Se llena dinámicamente -->
+      </div>
+
+      <div class="border-t border-slate-200 pt-3 flex items-center justify-between gap-2 shrink-0">
+        <div class="text-xs font-bold text-slate-600">
+          <div>Vendidos: <span id="balanceTotalVendidos" class="text-slate-900 font-black">0</span></div>
+          <div id="balanceTotalDineroWrap" class="hidden text-emerald-700 text-sm font-black mt-0.5">
+            Recaudado: <span id="balanceTotalDinero">$0</span>
+          </div>
+        </div>
+        <button id="btnExportBalance" 
+                class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition flex items-center gap-1.5 touch-manipulation">
+          <i class="fa-solid fa-file-excel"></i>
+          <span>Exportar Cuadratura</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= MODAL: GRAN SORTEO DIGITAL ================= -->
   <div id="modalSorteo" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl shadow-2xl max-w-sm sm:max-w-md w-full p-5 sm:p-8 text-center relative my-auto max-h-[90dvh] overflow-y-auto custom-scroll border border-white/20">
@@ -325,6 +427,7 @@
         <div id="sorteoWinnerInfo" class="mt-4 pt-4 border-t border-indigo-900/60 hidden">
           <div class="text-sm sm:text-base font-bold text-white break-words" id="sorteoWinnerName">---</div>
           <div class="text-xs sm:text-sm text-indigo-300 font-mono mt-0.5 break-all" id="sorteoWinnerPhone">---</div>
+          <div class="text-xs text-amber-300 font-semibold mt-1" id="sorteoWinnerSeller">---</div>
         </div>
       </div>
 
@@ -362,10 +465,52 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
+    // Paleta de colores distintivos para vendedores
+    const VENDEDOR_PALETTE = [
+      { bg: 'bg-emerald-600', gradient: 'from-emerald-500 to-teal-600', border: 'border-emerald-400/80', hex: '#059669' },
+      { bg: 'bg-blue-600', gradient: 'from-blue-500 to-indigo-600', border: 'border-blue-400/80', hex: '#2563eb' },
+      { bg: 'bg-amber-600', gradient: 'from-amber-500 to-orange-600', border: 'border-amber-400/80', hex: '#d97706' },
+      { bg: 'bg-purple-600', gradient: 'from-purple-500 to-fuchsia-600', border: 'border-purple-400/80', hex: '#9333ea' },
+      { bg: 'bg-rose-600', gradient: 'from-rose-500 to-pink-600', border: 'border-rose-400/80', hex: '#e11d48' },
+      { bg: 'bg-cyan-600', gradient: 'from-cyan-500 to-sky-600', border: 'border-cyan-400/80', hex: '#0891b2' },
+      { bg: 'bg-lime-600', gradient: 'from-lime-500 to-green-600', border: 'border-lime-400/80', hex: '#65a30d' },
+      { bg: 'bg-orange-600', gradient: 'from-orange-500 to-red-600', border: 'border-orange-400/80', hex: '#ea580c' },
+      { bg: 'bg-violet-600', gradient: 'from-violet-500 to-purple-700', border: 'border-violet-400/80', hex: '#7c3aed' },
+      { bg: 'bg-teal-600', gradient: 'from-teal-500 to-cyan-700', border: 'border-teal-400/80', hex: '#0d9488' }
+    ];
+
     let currentRifaId = null;
     let rifaData = null;
     let unsubscribeFirestore = null;
     let activeSelectedNumber = null;
+
+    // Formateador de moneda (ej: $1.000)
+    function formatMoney(amount) {
+      return '$' + Number(amount || 0).toLocaleString('es-CL');
+    }
+
+    // Gestión de identidad persistente del equipo
+    const STORAGE_DEVICE_ID_KEY = 'super_rifa_device_id';
+    const STORAGE_SELLER_NAME_KEY = 'super_rifa_seller_name';
+
+    function getDeviceId() {
+      let id = localStorage.getItem(STORAGE_DEVICE_ID_KEY);
+      if (!id) {
+        id = 'DEV-' + Math.random().toString(36).substring(2, 10).toUpperCase() + '-' + Date.now().toString(36).toUpperCase();
+        localStorage.setItem(STORAGE_DEVICE_ID_KEY, id);
+      }
+      return id;
+    }
+
+    function getSavedSellerName() {
+      return localStorage.getItem(STORAGE_SELLER_NAME_KEY) || '';
+    }
+
+    function saveSellerName(name) {
+      localStorage.setItem(STORAGE_SELLER_NAME_KEY, name.trim());
+    }
+
+    const deviceId = getDeviceId();
 
     const lobbyScreen = document.getElementById('lobbyScreen');
     const dashboardScreen = document.getElementById('dashboardScreen');
@@ -375,8 +520,16 @@
     const modalVenta = document.getElementById('modalVenta');
     const modalAdmin = document.getElementById('modalAdmin');
     const modalSorteo = document.getElementById('modalSorteo');
+    const modalBalance = document.getElementById('modalBalance');
+    const modalIdentificarVendedor = document.getElementById('modalIdentificarVendedor');
 
     window.addEventListener('DOMContentLoaded', () => {
+      const savedName = getSavedSellerName();
+      if (savedName) {
+        document.getElementById('joinVendedorNombre').value = savedName;
+        document.getElementById('newVendedorNombre').value = savedName;
+      }
+
       const urlParams = new URLSearchParams(window.location.search);
       const urlRifa = urlParams.get('rifa');
       if (urlRifa) {
@@ -384,9 +537,80 @@
       }
     });
 
+    async function registrarVendedorEnRifa(rifaId, nombreVendedor) {
+      const cleanName = nombreVendedor.trim();
+      saveSellerName(cleanName);
+
+      const docRef = doc(db, "rifas", rifaId);
+      await runTransaction(db, async (transaction) => {
+        const sfDoc = await transaction.get(docRef);
+        if (!sfDoc.exists()) return;
+
+        const data = sfDoc.data();
+        const vendedores = data.vendedores || {};
+
+        let colorIndex = null;
+        if (vendedores[deviceId] && typeof vendedores[deviceId].colorIndex === 'number') {
+          colorIndex = vendedores[deviceId].colorIndex;
+        } else {
+          const existentePorNombre = Object.values(vendedores).find(
+            v => v.nombre.toLowerCase() === cleanName.toLowerCase()
+          );
+          if (existentePorNombre && typeof existentePorNombre.colorIndex === 'number') {
+            colorIndex = existentePorNombre.colorIndex;
+          } else {
+            const usados = new Set(Object.values(vendedores).map(v => v.colorIndex));
+            for (let idx = 0; idx < VENDEDOR_PALETTE.length; idx++) {
+              if (!usados.has(idx)) {
+                colorIndex = idx;
+                break;
+              }
+            }
+            if (colorIndex === null) {
+              colorIndex = Object.keys(vendedores).length % VENDEDOR_PALETTE.length;
+            }
+          }
+        }
+
+        transaction.update(docRef, {
+          [`vendedores.${deviceId}`]: {
+            deviceId,
+            nombre: cleanName,
+            colorIndex,
+            ultimoAcceso: new Date().toISOString()
+          }
+        });
+      });
+    }
+
+    function obtenerEstiloVendedor(vendedorNombre, vendedorDeviceId) {
+      const vendedores = (rifaData && rifaData.vendedores) || {};
+      let colorIdx = 0;
+
+      if (vendedorDeviceId && vendedores[vendedorDeviceId] && typeof vendedores[vendedorDeviceId].colorIndex === 'number') {
+        colorIdx = vendedores[vendedorDeviceId].colorIndex;
+      } else if (vendedorNombre) {
+        const encontrado = Object.values(vendedores).find(
+          v => v.nombre.toLowerCase() === vendedorNombre.toLowerCase()
+        );
+        if (encontrado && typeof encontrado.colorIndex === 'number') {
+          colorIdx = encontrado.colorIndex;
+        } else {
+          let hash = 0;
+          for (let i = 0; i < vendedorNombre.length; i++) {
+            hash = vendedorNombre.charCodeAt(i) + ((hash << 5) - hash);
+          }
+          colorIdx = Math.abs(hash) % VENDEDOR_PALETTE.length;
+        }
+      }
+      return VENDEDOR_PALETTE[colorIdx % VENDEDOR_PALETTE.length];
+    }
+
     document.getElementById('btnJoin').addEventListener('click', () => {
       const id = document.getElementById('joinRifaId').value.trim().toUpperCase();
+      const vendedorInput = document.getElementById('joinVendedorNombre').value.trim();
       if (!id) return alert('Por favor, ingresa el código de la rifa.');
+      if (vendedorInput) saveSellerName(vendedorInput);
       joinRifa(id);
     });
 
@@ -399,22 +623,50 @@
         }
         currentRifaId = id;
         window.history.replaceState({}, '', `?rifa=${id}`);
+
+        const savedName = getSavedSellerName();
+        if (!savedName) {
+          document.getElementById('inputModalVendedor').value = '';
+          modalIdentificarVendedor.classList.remove('hidden');
+        } else {
+          await registrarVendedorEnRifa(id, savedName);
+        }
+
         iniciarEscuchaTiempoReal();
       } catch (err) {
         alert("Error de conexión: " + err.message);
       }
     }
 
+    document.getElementById('formIdentificarVendedor').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('inputModalVendedor').value.trim();
+      if (!nombre) return;
+      saveSellerName(nombre);
+      modalIdentificarVendedor.classList.add('hidden');
+      if (currentRifaId) {
+        await registrarVendedorEnRifa(currentRifaId, nombre);
+      }
+    });
+
+    document.getElementById('btnCambiarVendedor').addEventListener('click', () => {
+      document.getElementById('inputModalVendedor').value = getSavedSellerName();
+      modalIdentificarVendedor.classList.remove('hidden');
+    });
+
     document.getElementById('createForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const id = document.getElementById('newRifaId').value.trim().toUpperCase();
       const titulo = document.getElementById('newTitulo').value.trim();
+      const vendedorNombre = document.getElementById('newVendedorNombre').value.trim();
       const cantidad = parseInt(document.getElementById('newCantidad').value, 10);
+      const valorNumeroRaw = document.getElementById('newValorNumero').value.trim();
+      const valorNumero = valorNumeroRaw ? Math.max(0, parseInt(valorNumeroRaw, 10) || 0) : 0;
       const pin = document.getElementById('newPin').value.trim();
       const fecha = document.getElementById('newFecha').value;
 
-      if (!id || !titulo || !cantidad || !pin || !fecha) {
-        return alert('Por favor, completa todos los campos.');
+      if (!id || !titulo || !vendedorNombre || !cantidad || !pin || !fecha) {
+        return alert('Por favor, completa todos los campos obligatorios.');
       }
 
       try {
@@ -424,13 +676,24 @@
           return alert(`El código "${id}" ya existe. Elige otro ID o únete a la existente.`);
         }
 
+        saveSellerName(vendedorNombre);
+
         const nuevaRifa = {
           id,
           titulo,
           totalNumeros: cantidad,
+          valorNumero,
           pin,
           fecha,
           creadoEn: new Date().toISOString(),
+          vendedores: {
+            [deviceId]: {
+              deviceId,
+              nombre: vendedorNombre,
+              colorIndex: 0,
+              ultimoAcceso: new Date().toISOString()
+            }
+          },
           numeros: {}
         };
 
@@ -459,6 +722,7 @@
         }
         rifaData = docSnap.data();
         actualizarHeader();
+        renderizarLeyendaVendedores();
         renderizarGrilla();
       }, (error) => {
         console.error("Firestore error:", error);
@@ -470,6 +734,22 @@
       document.getElementById('lblTitulo').textContent = rifaData.titulo;
       document.getElementById('lblFecha').textContent = rifaData.fecha;
 
+      // Mostrar badge de valor unitario si la rifa tiene precio configurado
+      const badgeValor = document.getElementById('badgeValorNumero');
+      const valorUnitario = Number(rifaData.valorNumero || 0);
+      if (valorUnitario > 0) {
+        badgeValor.textContent = `Valor: ${formatMoney(valorUnitario)}`;
+        badgeValor.classList.remove('hidden');
+      } else {
+        badgeValor.classList.add('hidden');
+      }
+
+      const miNombre = getSavedSellerName() || 'Sin nombre';
+      const miEstilo = obtenerEstiloVendedor(miNombre, deviceId);
+      const btnVendedor = document.getElementById('btnCambiarVendedor');
+      btnVendedor.className = `inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[10px] sm:text-xs font-bold text-white shadow-sm transition active:scale-95 ${miEstilo.bg}`;
+      document.getElementById('lblVendedorActivo').textContent = miNombre;
+
       const vendidos = Object.keys(rifaData.numeros || {}).length;
       const total = rifaData.totalNumeros;
       const porcentaje = Math.round((vendidos / total) * 100);
@@ -478,6 +758,41 @@
       document.getElementById('lblTotal').textContent = total;
       document.getElementById('lblPorcentaje').textContent = `${porcentaje}%`;
       document.getElementById('progressBar').style.width = `${porcentaje}%`;
+    }
+
+    function renderizarLeyendaVendedores() {
+      const container = document.getElementById('vendedoresLegend');
+      container.innerHTML = `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+          <span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-400"></span> Disponible
+        </span>
+      `;
+
+      const conteoPorVendedor = {};
+      const vendidosMap = rifaData.numeros || {};
+
+      Object.values(vendidosMap).forEach(venta => {
+        const vNombre = venta.vendedor || 'Sin asignar';
+        if (!conteoPorVendedor[vNombre]) {
+          conteoPorVendedor[vNombre] = {
+            nombre: vNombre,
+            deviceId: venta.vendedorDeviceId || null,
+            cantidad: 0
+          };
+        }
+        conteoPorVendedor[vNombre].cantidad++;
+      });
+
+      Object.values(conteoPorVendedor).forEach(v => {
+        const estilo = obtenerEstiloVendedor(v.nombre, v.deviceId);
+        const badge = document.createElement('span');
+        badge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-white shadow-sm ${estilo.bg}`;
+        badge.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-white/90"></span>
+          <span>${v.nombre} (${v.cantidad})</span>
+        `;
+        container.appendChild(badge);
+      });
     }
 
     function renderizarGrilla() {
@@ -495,15 +810,23 @@
         if (filtro) {
           const matchNum = strNum.includes(filtro);
           const matchNombre = estaVendido && dataVenta.nombre.toLowerCase().includes(filtro);
-          if (!matchNum && !matchNombre) continue;
+          const matchVendedor = estaVendido && (dataVenta.vendedor || '').toLowerCase().includes(filtro);
+          if (!matchNum && !matchNombre && !matchVendedor) continue;
         }
 
+        const estilo = estaVendido 
+          ? obtenerEstiloVendedor(dataVenta.vendedor || 'Sin asignar', dataVenta.vendedorDeviceId)
+          : null;
+
         const btn = document.createElement('button');
-        btn.className = `min-h-[58px] sm:min-h-[64px] p-2 rounded-2xl flex flex-col items-center justify-center font-bold transition-all transform active:scale-95 shadow-sm border touch-manipulation ${
+        btn.className = `min-h-[66px] sm:min-h-[72px] p-1.5 sm:p-2 rounded-2xl flex flex-col items-center justify-center font-bold transition-all transform active:scale-95 shadow-sm border touch-manipulation ${
           estaVendido 
-            ? 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white border-emerald-400/80 shadow-emerald-500/20' 
+            ? `bg-gradient-to-br ${estilo.gradient} text-white ${estilo.border}` 
             : 'bg-white/95 hover:bg-indigo-50 text-slate-800 hover:text-indigo-600 border-white/80 hover:border-indigo-200'
         }`;
+
+        const primerNombreComprador = estaVendido ? dataVenta.nombre.split(' ')[0] : '';
+        const primerNombreVendedor = estaVendido && dataVenta.vendedor ? dataVenta.vendedor.split(' ')[0] : '';
 
         btn.innerHTML = `
           <div class="flex items-center gap-1 leading-none">
@@ -511,7 +834,8 @@
             ${estaVendido ? '<i class="fa-solid fa-lock text-[9px] text-white/90"></i>' : ''}
           </div>
           ${estaVendido 
-            ? `<span class="text-[10px] truncate max-w-[90%] font-medium opacity-90 mt-1 leading-tight">${dataVenta.nombre.split(' ')[0]}</span>`
+            ? `<span class="text-[10px] truncate max-w-[92%] font-semibold opacity-95 mt-1 leading-tight">${primerNombreComprador}</span>
+               ${primerNombreVendedor ? `<span class="text-[8px] px-1.5 py-0.2 rounded bg-black/20 text-white/95 truncate max-w-[92%] mt-0.5 font-medium">V: ${primerNombreVendedor}</span>` : ''}`
             : '<span class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold mt-1 leading-tight">Libre</span>'
           }
         `;
@@ -532,7 +856,13 @@
     searchInput.addEventListener('input', renderizarGrilla);
 
     function abrirModalVenta(num) {
+      const miNombre = getSavedSellerName();
+      if (!miNombre) {
+        modalIdentificarVendedor.classList.remove('hidden');
+        return;
+      }
       document.getElementById('modalVentaBadge').textContent = num;
+      document.getElementById('modalVentaVendedor').textContent = miNombre;
       document.getElementById('inputNombre').value = '';
       document.getElementById('inputTelefono').value = '';
       modalVenta.classList.remove('hidden');
@@ -544,6 +874,7 @@
       e.preventDefault();
       const nombre = document.getElementById('inputNombre').value.trim();
       const telefono = document.getElementById('inputTelefono').value.trim();
+      const vendedor = getSavedSellerName() || 'Sin asignar';
       const num = activeSelectedNumber;
 
       const btnSubmit = document.getElementById('btnGuardarVenta');
@@ -565,6 +896,8 @@
             [`numeros.${num}`]: {
               nombre,
               telefono,
+              vendedor,
+              vendedorDeviceId: deviceId,
               fechaVenta: new Date().toISOString()
             }
           });
@@ -583,6 +916,13 @@
       document.getElementById('modalAdminBadge').textContent = num;
       document.getElementById('lblDetalleNombre').textContent = dataVenta.nombre;
       document.getElementById('lblDetalleTelefono').textContent = dataVenta.telefono;
+
+      const vendedorNombre = dataVenta.vendedor || 'Sin asignar';
+      const estilo = obtenerEstiloVendedor(vendedorNombre, dataVenta.vendedorDeviceId);
+      const badgeVendedor = document.getElementById('lblDetalleVendedor');
+      badgeVendedor.textContent = vendedorNombre;
+      badgeVendedor.className = `inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold text-white ${estilo.bg}`;
+
       document.getElementById('inputAdminPin').value = '';
       modalAdmin.classList.remove('hidden');
     }
@@ -614,16 +954,20 @@
         return alert('PIN de Administrador incorrecto.');
       }
 
-      const nuevoNombre = prompt("Nuevo nombre del comprador:", rifaData.numeros[activeSelectedNumber]?.nombre || "");
+      const ventaActual = rifaData.numeros[activeSelectedNumber] || {};
+      const nuevoNombre = prompt("Nuevo nombre del comprador:", ventaActual.nombre || "");
       if (nuevoNombre === null) return;
-      const nuevoTel = prompt("Nuevo teléfono de contacto:", rifaData.numeros[activeSelectedNumber]?.telefono || "");
+      const nuevoTel = prompt("Nuevo teléfono de contacto:", ventaActual.telefono || "");
       if (nuevoTel === null) return;
+      const nuevoVendedor = prompt("Vendedor asignado:", ventaActual.vendedor || "");
+      if (nuevoVendedor === null) return;
 
       try {
         const docRef = doc(db, "rifas", currentRifaId);
         await updateDoc(docRef, {
           [`numeros.${activeSelectedNumber}.nombre`]: nuevoNombre.trim(),
-          [`numeros.${activeSelectedNumber}.telefono`]: nuevoTel.trim()
+          [`numeros.${activeSelectedNumber}.telefono`]: nuevoTel.trim(),
+          [`numeros.${activeSelectedNumber}.vendedor`]: nuevoVendedor.trim()
         });
         modalAdmin.classList.add('hidden');
       } catch (err) {
@@ -631,18 +975,154 @@
       }
     });
 
+    // ================= LÓGICA DE BALANCE Y CUADRATURA =================
+    function calcularResumenVendedores() {
+      const vendidosMap = rifaData.numeros || {};
+      const valorUnitario = Number(rifaData.valorNumero || 0);
+      const resumen = {};
+
+      Object.entries(vendidosMap).forEach(([num, data]) => {
+        const vNombre = (data.vendedor || 'Sin asignar').trim();
+        if (!resumen[vNombre]) {
+          resumen[vNombre] = {
+            vendedor: vNombre,
+            deviceId: data.vendedorDeviceId || null,
+            cantidad: 0,
+            montoTotal: 0,
+            numeros: []
+          };
+        }
+        resumen[vNombre].cantidad++;
+        resumen[vNombre].montoTotal = resumen[vNombre].cantidad * valorUnitario;
+        resumen[vNombre].numeros.push(Number(num));
+      });
+
+      return Object.values(resumen)
+        .map(item => {
+          item.numeros.sort((a, b) => a - b);
+          return item;
+        })
+        .sort((a, b) => b.cantidad - a.cantidad);
+    }
+
+    document.getElementById('btnOpenBalance').addEventListener('click', () => {
+      const lista = calcularResumenVendedores();
+      const container = document.getElementById('balanceListContainer');
+      const totalVendidos = Object.keys(rifaData.numeros || {}).length;
+      const valorUnitario = Number(rifaData.valorNumero || 0);
+
+      document.getElementById('balanceTotalVendidos').textContent = `${totalVendidos} de ${rifaData.totalNumeros}`;
+
+      const dineroWrap = document.getElementById('balanceTotalDineroWrap');
+      const subtitle = document.getElementById('balanceSubtitle');
+
+      if (valorUnitario > 0) {
+        subtitle.textContent = `Valor por número: ${formatMoney(valorUnitario)}`;
+        document.getElementById('balanceTotalDinero').textContent = formatMoney(totalVendidos * valorUnitario);
+        dineroWrap.classList.remove('hidden');
+      } else {
+        subtitle.textContent = 'Recuento de números vendidos por persona';
+        dineroWrap.classList.add('hidden');
+      }
+
+      container.innerHTML = '';
+
+      if (lista.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-slate-400 text-sm">
+            Aún no hay ventas registradas para mostrar en el balance.
+          </div>
+        `;
+      } else {
+        lista.forEach(item => {
+          const estilo = obtenerEstiloVendedor(item.vendedor, item.deviceId);
+          const pct = totalVendidos > 0 ? Math.round((item.cantidad / totalVendidos) * 100) : 0;
+
+          const card = document.createElement('div');
+          card.className = 'p-3.5 rounded-2xl border border-slate-200 bg-slate-50/80 space-y-2';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-3.5 h-3.5 rounded-full shrink-0 ${estilo.bg}"></span>
+                <span class="font-black text-slate-800 text-sm truncate">${item.vendedor}</span>
+              </div>
+              <div class="shrink-0 flex items-center gap-1.5">
+                ${valorUnitario > 0 
+                  ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-black text-xs border border-emerald-200">
+                       ${formatMoney(item.montoTotal)}
+                     </span>` 
+                  : ''
+                }
+                <span class="px-2.5 py-1 rounded-lg text-white font-black text-xs ${estilo.bg}">
+                  ${item.cantidad} ${item.cantidad === 1 ? 'núm.' : 'núms.'} (${pct}%)
+                </span>
+              </div>
+            </div>
+            <div class="text-[11px] text-slate-500 leading-relaxed break-words">
+              <strong class="text-slate-600">Números:</strong> ${item.numeros.join(', ')}
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      modalBalance.classList.remove('hidden');
+    });
+
+    document.getElementById('closeModalBalance').addEventListener('click', () => modalBalance.classList.add('hidden'));
+
+    // Exportar Excel exclusivo de cuadratura por vendedor
+    document.getElementById('btnExportBalance').addEventListener('click', () => {
+      const lista = calcularResumenVendedores();
+      if (lista.length === 0) return alert('No hay ventas para exportar.');
+
+      const valorUnitario = Number(rifaData.valorNumero || 0);
+      let csvContent = valorUnitario > 0
+        ? "\uFEFFVendedor;Cantidad Vendida;Valor Unitario;Total a Rendir;Detalle de Numeros\n"
+        : "\uFEFFVendedor;Cantidad Vendida;Detalle de Numeros\n";
+
+      lista.forEach(item => {
+        if (valorUnitario > 0) {
+          csvContent += `"${item.vendedor}";${item.cantidad};${valorUnitario};${item.montoTotal};"${item.numeros.join(', ')}"\n`;
+        } else {
+          csvContent += `"${item.vendedor}";${item.cantidad};"${item.numeros.join(', ')}"\n`;
+        }
+      });
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", `Cuadratura_Vendedores_${rifaData.id}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+
+    // Exportar Excel completo (incluye columna Vendedor y Valor si aplica)
     document.getElementById('btnExport').addEventListener('click', () => {
       const vendidosMap = rifaData.numeros || {};
       const total = rifaData.totalNumeros;
+      const valorUnitario = Number(rifaData.valorNumero || 0);
 
-      let csvContent = "\uFEFFNumero;Nombre Comprador;Telefono Contacto;Estado;Fecha de Venta\n";
+      let csvContent = valorUnitario > 0
+        ? "\uFEFFNumero;Nombre Comprador;Telefono Contacto;Vendedor;Valor;Estado;Fecha de Venta\n"
+        : "\uFEFFNumero;Nombre Comprador;Telefono Contacto;Vendedor;Estado;Fecha de Venta\n";
 
       for (let i = 1; i <= total; i++) {
         const data = vendidosMap[String(i)];
         if (data) {
-          csvContent += `${i};"${data.nombre}";"${data.telefono}";Vendido;"${data.fechaVenta || ''}"\n`;
+          if (valorUnitario > 0) {
+            csvContent += `${i};"${data.nombre}";"${data.telefono}";"${data.vendedor || 'Sin asignar'}";${valorUnitario};Vendido;"${data.fechaVenta || ''}"\n`;
+          } else {
+            csvContent += `${i};"${data.nombre}";"${data.telefono}";"${data.vendedor || 'Sin asignar'}";Vendido;"${data.fechaVenta || ''}"\n`;
+          }
         } else {
-          csvContent += `${i};"---";"---";Disponible;""\n`;
+          if (valorUnitario > 0) {
+            csvContent += `${i};"---";"---";"---";0;Disponible;""\n`;
+          } else {
+            csvContent += `${i};"---";"---";"---";Disponible;""\n`;
+          }
         }
       }
 
@@ -693,6 +1173,7 @@
           display.textContent = `#${ganadorNum}`;
           document.getElementById('sorteoWinnerName').textContent = `Ganador(a): ${ganadorData.nombre}`;
           document.getElementById('sorteoWinnerPhone').textContent = `Tel: ${ganadorData.telefono}`;
+          document.getElementById('sorteoWinnerSeller').textContent = `Vendido por: ${ganadorData.vendedor || 'Sin asignar'}`;
           document.getElementById('sorteoWinnerInfo').classList.remove('hidden');
 
           confetti({
